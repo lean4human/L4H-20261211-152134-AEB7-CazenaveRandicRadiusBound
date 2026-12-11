@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The graph $G$ is finite, simple, undirected and connected, with at least two vertices.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj],\n    G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $d_u$ be the degree of vertex $u$. Define the Randić index by $R=\\sum_{\\{u,v\\}\\in E(G)}(d_ud_v)^{-1/2}$, counting each unordered edge once.",
+      "id": "randic-index",
+      "lean_fragment": "Finset.sum G.edgeFinset (fun e =>\n    Sym2.lift\n      ⟨fun u v : Fin n => 1 / Real.sqrt ((G.degree u : ℝ) * (G.degree v : ℝ)),\n        fun u v => congrArg (fun t : ℝ => 1 / Real.sqrt t)\n          (mul_comm (G.degree u : ℝ) (G.degree v : ℝ))⟩ e)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $\\lambda_1$ be the largest eigenvalue of the ordinary adjacency matrix of $G$",
+      "id": "largest-adjacency-eigenvalue",
+      "lean_fragment": "noncomputable def CazenaveRandicRadius.adjEig {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (i : Fin n) : ℝ :=\n  (G.isHermitian_adjMatrix ℝ).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\operatorname{rad}(G)=\\min_{v\\in V(G)}\\max_{w\\in V(G)}\\operatorname{dist}_G(v,w)$ be its radius.",
+      "id": "graph-radius",
+      "lean_fragment": "(CazenaveRandicRadius.adjEig G 0) ^ (1 + G.radius.toNat)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does every such graph satisfy\n\n$$\nR\\leq\\lambda_1^{\\,1+\\operatorname{rad}(G)}\n$$",
+      "id": "row-thirty-nine-bound",
+      "lean_fragment": "G.Connected →\n      CazenaveRandicRadius.randic G ≤\n        (CazenaveRandicRadius.adjEig G 0) ^ (1 + G.radius.toNat)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b7bbf82ad1807edcd398fb97ad6df9672d3ff36f",
+  "reading": {
+    "en": {
+      "contribution": "The formalization states the complete universal conjecture for finite simple undirected connected graphs with at least two vertices and counts every unordered edge once. A separately cited Lean theorem refutes the conjecture with a rooted tree of radius four.",
+      "credit": "Tristan Cazenave published the conjecture as row thirty-nine of Table One in the second version of Lemmas and Conjectures in Spectral Graph Theory. The conjecture corpus is credited to Elie Duhamel and Tristan Cazenave. The later formal refutation is credited to TrureTuring.",
+      "motivation": "The conjecture asks whether the largest eigenvalue of the ordinary adjacency matrix, raised to the power one plus the graph radius, bounds the sum of the reciprocal square roots of the products of the degrees at the two ends of every edge.",
+      "statement": "Let $d_u$ be the degree of vertex $u$. Define the Randić index by $R=\\sum_{\\{u,v\\}\\in E(G)}(d_ud_v)^{-1/2}$, counting each unordered edge once. Let $\\lambda_1$ be the largest eigenvalue of the ordinary adjacency matrix of $G$, and let $\\operatorname{rad}(G)=\\min_{v\\in V(G)}\\max_{w\\in V(G)}\\operatorname{dist}_G(v,w)$ be its radius. Does every such graph satisfy\n\n$$\nR\\leq\\lambda_1^{\\,1+\\operatorname{rad}(G)}\n$$",
+      "title": "Cazenave’s Randić index bound in terms of adjacency spectral radius and graph radius"
+    },
+    "zh": {
+      "contribution": "形式化覆盖至少有两个顶点的全部有限简单无向连通图，每条无序边只计一次。另有一条已引用的 Lean 定理，用半径为四的有根树否证这一全称猜想。",
+      "credit": "Tristan Cazenave 在《Lemmas and Conjectures in Spectral Graph Theory》第二版的表一第三十九行发表了这一猜想。猜想语料库由 Elie Duhamel 和 Tristan Cazenave 编制，后续形式化否证归功于 TrureTuring。",
+      "motivation": "该猜想问，普通邻接矩阵的最大特征值取图半径加一为指数所得的幂，能否作为 Randić 指数的上界。这个指数对全图每条无序边的两个端点度数乘积取平方根的倒数，再将所得权重相加。",
+      "statement": "设 $d_u$ 是顶点 $u$ 的度数。Randić 指数定义为 $R=\\sum_{\\{u,v\\}\\in E(G)}(d_ud_v)^{-1/2}$，每条无序边恰计一次。设 $\\lambda_1$ 为 $G$ 的普通邻接矩阵的最大特征值，$\\operatorname{rad}(G)=\\min_{v\\in V(G)}\\max_{w\\in V(G)}\\operatorname{dist}_G(v,w)$ 为图的半径。每个这样的图是否都满足\n\n$$\nR\\leq\\lambda_1^{\\,1+\\operatorname{rad}(G)}\n$$",
+      "title": "Cazenave 关于邻接谱半径与图半径的 Randić 指数上界猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-152134-AEB7-CazenaveRandicRadiusBound",
+  "review_scope": {
+    "boundary_cases": "A two-vertex connected graph is admitted at natural parameter zero. Its Randić index and largest adjacency eigenvalue both equal one, and its radius equals one. Empty, singleton, and disconnected graphs are outside the source domain.",
+    "correspondence": {
+      "conclusion": "The Randić index is on the left of a non-strict upper bound. On the right, the largest adjacency eigenvalue is raised to the natural-number exponent one plus the graph radius.",
+      "correspondence": "The finite labeling covers all admissible graph orders. The unordered edge sum and the first ordered adjacency eigenvalue implement the real invariants, and conversion of the finite graph radius supplies the natural exponent.",
+      "definitions": "Section One defines the Randić index as a sum of reciprocal square roots of degree products over edges, the largest ordinary adjacency eigenvalue as the first in decreasing algebraic order, and the radius as the minimum eccentricity.",
+      "hypotheses": "The domain consists of every finite simple undirected connected graph on at least two vertices. There is no additional restriction on its order, degree sequence, or graph class.",
+      "reviewer": "site-review-d0XwGFb5KOS8N97k2BdZGtiglDvS6oLnm77D1yeHghg",
+      "scope": "The target is the complete conjecture in row thirty-nine. Row thirty-eight is a separate conjecture for the Laplacian rank. The later TrureTuring theorem answers row thirty-nine by negating this universal statement.",
+      "source_statement": "Section Two, Table One, row thirty-nine of Cazenave’s second arXiv version lists the Randić upper bound among the conjectures that resisted the reported tests."
+    },
+    "dependencies": "The target imports Mathlib and uses its simple graphs, ordinary adjacency matrix and Hermitian spectrum, real square root, and graph radius. The target proposition does not assume the external theorem or its counterexample.",
+    "domains": "The natural parameter plus two enumerates all vertex counts from two upward. Finite labelings preserve degrees, edges, the ordered adjacency spectrum, and graph distances. The adjacency decision instance supplies finite computation and does not restrict the domain.",
+    "nonvacuity": "The graph with two vertices and their single edge is a concrete instance of the size and connectedness hypotheses. A finite connected graph in the target domain has edges and finite vertex distances.",
+    "preparer": "site-publication-b7bbf82ad1807edcd398fb97ad6df9672d3ff36f",
+    "reviewer": "site-review-d0XwGFb5KOS8N97k2BdZGtiglDvS6oLnm77D1yeHghg",
+    "source_sha256": "84591f34851198e54e032a4fe9322621974c8616889d4c3c684b3014aa4f0e22",
+    "target_digest": "40350ea2dcae08fc7b12e897f83ba8cd0ad8061a103c84814d4a72da09bfb48c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Tristan Cazenave"
+    ],
+    "locator": "Section Two, Table One, row thirty-nine. Section One, Setting and notation, gives the graph conventions and defines the invariants.",
+    "path": "README.md",
+    "prior_credit": "Tristan Cazenave lists this automatically generated conjecture from the corpus of Elie Duhamel and Tristan Cazenave. The TrureTuring preregistration identifies the companion entry as conjecture one million nine thousand nine hundred nine. The fixed TrureTuring refutation uses a rooted tree with twenty-seven children at each nonleaf vertex and radius four.",
+    "revision": "b7bbf82ad1807edcd398fb97ad6df9672d3ff36f",
+    "sha256": "84591f34851198e54e032a4fe9322621974c8616889d4c3c684b3014aa4f0e22"
+  },
+  "source_digest": "84591f34851198e54e032a4fe9322621974c8616889d4c3c684b3014aa4f0e22",
+  "sources": {
+    "README.md": {
+      "sha256": "84591f34851198e54e032a4fe9322621974c8616889d4c3c684b3014aa4f0e22"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Adjacency eigenvalues in decreasing algebraic order, with multiplicity. -/\nnoncomputable def CazenaveRandicRadius.adjEig {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] (i : Fin n) : ℝ :=\n  (G.isHermitian_adjMatrix ℝ).eigenvalues₀ (Fin.cast (Fintype.card_fin n).symm i)\n\n/-- The Randić index, summing each unordered edge once. -/\nnoncomputable def CazenaveRandicRadius.randic {n : ℕ} (G : SimpleGraph (Fin n))\n    [DecidableRel G.Adj] : ℝ :=\n  Finset.sum G.edgeFinset (fun e =>\n    Sym2.lift\n      ⟨fun u v : Fin n => 1 / Real.sqrt ((G.degree u : ℝ) * (G.degree v : ℝ)),\n        fun u v => congrArg (fun t : ℝ => 1 / Real.sqrt t)\n          (mul_comm (G.degree u : ℝ) (G.degree v : ℝ))⟩ e)\n\n/-- The conjectured inequality in Table 1, row 39, for every graph order at least two. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (G : SimpleGraph (Fin (n + 2))) [DecidableRel G.Adj],\n    G.Connected →\n      CazenaveRandicRadius.randic G ≤\n        (CazenaveRandicRadius.adjEig G 0) ^ (1 + G.radius.toNat)\n",
+    "state": "preparing",
+    "target_digest": "40350ea2dcae08fc7b12e897f83ba8cd0ad8061a103c84814d4a72da09bfb48c"
+  },
+  "target_id": "proposition"
+}

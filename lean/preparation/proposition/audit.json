@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Offset zero includes order two. No offset represents orders zero or one, and the implication places disconnected graphs outside the claim.",
+      "clause": "graph-domain",
+      "conclusion": "Every graph satisfying these conditions is required to satisfy the inequality in Table One, with no restriction to trees or to tested graph orders.",
+      "definitions": "SimpleGraph represents a symmetric irreflexive adjacency relation. Fin gives a finite vertex type and connectedness means that every pair is joined by a walk.",
+      "dependencies": "This clause uses Mathlib’s finite type, simple graph, and connectedness definitions. Finite relabeling preserves the invariants used in the inequality.",
+      "hypotheses": "The natural offset enforces the minimum order of two, and the implication imposes connectedness. Decidable adjacency is available for every graph on a finite vertex type.",
+      "nonvacuity": "The simple graph on two vertices joined by an edge has decidable adjacency and satisfies connectedness, so the hypotheses are inhabited.",
+      "quantifiers": "The declaration quantifies over every natural offset and every simple graph on that finite vertex set, covering all finite admissible graphs up to relabeling.",
+      "scope_and_credit": "The graph conventions belong to Section One of Cazenave’s original report and apply uniformly to the entire row thirty-nine conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the graph with a single edge the two degrees are one, so the sole term equals one. Vertices of degree zero do not contribute an edge term.",
+      "clause": "randic-index",
+      "conclusion": "The Lean sum is the Randić index appearing on the left side of row thirty-nine, without an extra factor for the two possible edge orientations.",
+      "definitions": "The endpoint degrees are cast to real numbers before forming the reciprocal square root. Sym2 lifts the symmetric weight to unordered pairs using commutativity.",
+      "dependencies": "The correspondence uses Mathlib’s edge finset and vertex degree, the lift to unordered pairs, and the square root on the real numbers.",
+      "hypotheses": "The graph is finite, giving a finite edge set. Each actual edge has two incident endpoints of positive degree, so its weight has a positive denominator.",
+      "nonvacuity": "Every connected graph of order at least two has an edge. The single-edge case gives a concrete positive Randić sum satisfying the domain conditions.",
+      "quantifiers": "For each graph, the sum runs over every member of its finite set of unordered edges exactly once. The endpoints in the summand are the endpoints of that edge.",
+      "scope_and_credit": "The edge weighting and the index come from Section One of Cazenave’s paper. Its use in the conjecture is separate from the later witness in TrureTuring.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A connected graph of order two has adjacency eigenvalues one and negative one. The first ordered entry is one, including in this smallest permitted order.",
+      "clause": "largest-adjacency-eigenvalue",
+      "conclusion": "The first ordered eigenvalue is the largest algebraic eigenvalue and supplies the base of the power on the right side of the bound.",
+      "definitions": "The real ordinary adjacency matrix is symmetric. The Hermitian spectrum is ordered by decreasing algebraic value, and the finite index cast preserves the selected position.",
+      "dependencies": "This clause uses Mathlib’s real ordinary adjacency matrix, its Hermitian eigenvalues, and the finite cardinality cast for a Fin-labeled graph.",
+      "hypotheses": "The graph is simple and undirected and has at least two vertices. The real adjacency matrix is Hermitian and the eigenvalue at index zero is defined.",
+      "nonvacuity": "A single edge already supplies a well-defined real adjacency spectrum and a valid first entry, so the spectral expression is meaningful on a concrete instance.",
+      "quantifiers": "For every admissible graph, the conjecture selects the first entry of its ordered adjacency spectrum, with multiplicities, by using zero-based index zero.",
+      "scope_and_credit": "Cazenave’s Section One orders the eigenvalues of the ordinary adjacency matrix. Row thirty-nine uses the first one, with no Laplacian eigenvalue in its formula.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a graph on two adjacent vertices the radius is one. The connectedness requirement excludes infinite radius cases before the conversion to a natural number is used.",
+      "clause": "graph-radius",
+      "conclusion": "The result of the radius operation is used unchanged as the natural-number summand in the exponent one plus the radius.",
+      "definitions": "Eccentricity is the largest shortest-path distance from a vertex. Graph radius is the minimum of these eccentricities over the graph’s vertices.",
+      "dependencies": "The target uses Mathlib’s graph radius and the natural-number conversion of its extended natural value. The source distance is the ordinary graph distance.",
+      "hypotheses": "Connectedness makes every pairwise distance finite and the finite nonempty vertex set ensures that the extrema are attained. Conversion to a natural number preserves this finite radius.",
+      "nonvacuity": "The graph with one edge has a finite shortest-path distance between every vertex pair and has a well-defined radius on the required domain.",
+      "quantifiers": "For each graph the inner maximum ranges over every vertex as a destination, and the outer minimum ranges over every vertex as a possible center.",
+      "scope_and_credit": "The minimum eccentricity definition is given in Section One of Cazenave’s paper. Row thirty-nine uses graph radius on the complete stated domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The connected graph of order two is an equality case. The original row does not ask for a classification of equality or a best possible replacement exponent.",
+      "clause": "row-thirty-nine-bound",
+      "conclusion": "The real relation is less than or equal to, with the Randić index on the left and the adjacency eigenvalue power on the right. Equality is permitted.",
+      "definitions": "The left side is the unordered Randić sum. The right side is the first ordinary adjacency eigenvalue to the natural power one plus the minimum vertex eccentricity.",
+      "dependencies": "The assertion only depends on the frozen definitions and Mathlib. The external theorem supplies its negation independently of the target declaration.",
+      "hypotheses": "Finiteness, simplicity, undirectedness, connectedness, and at least two vertices are the full hypotheses of this row. The proof wrapper does not add a restriction.",
+      "nonvacuity": "There are concrete connected graphs of every admissible order, including paths and the rooted tree in the later formally recorded refutation.",
+      "quantifiers": "The interrogative asks whether every graph meeting the stated assumptions satisfies the bound. The Lean proposition records that full universal assertion.",
+      "scope_and_credit": "Row thirty-nine is Cazenave’s complete printed conjecture. The separate row thirty-eight bounds Laplacian rank. TrureTuring is credited for the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fe6e07ce4773b619d16aeade8b90e1ee1b789516120ae799c23ff4a7e0ac9e43",
+  "repository": "lean4human/L4H-20261211-152134-AEB7-CazenaveRandicRadiusBound",
+  "reviewer_operation": "site-review-d0XwGFb5KOS8N97k2BdZGtiglDvS6oLnm77D1yeHghg",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Cazenave’s Table One row thirty-nine is a single universal upper-bound conjecture on the graph class specified in Section One. The five anchored clauses account for the full graph domain, the degree-weighted sum over unordered edges, the first ordinary adjacency eigenvalue, the radius as minimum eccentricity, and the stated non-strict inequality with exponent one plus the radius. There is no omitted condition, equality characterization, or separately posed specialization in that row.",
+  "source_digest": "84591f34851198e54e032a4fe9322621974c8616889d4c3c684b3014aa4f0e22",
+  "target_id": "proposition"
+}
