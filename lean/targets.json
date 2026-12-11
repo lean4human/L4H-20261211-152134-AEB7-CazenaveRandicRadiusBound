@@ -24,6 +24,30 @@
           "value": "该猜想问，将邻接谱半径提高到图半径加一的幂，能否控制全图边权之和。"
         }
       },
+      "review": {
+        "boundary_cases": "A two-vertex connected graph is admitted at natural parameter zero. Its Randić index and largest adjacency eigenvalue both equal one, and its radius equals one. Empty, singleton, and disconnected graphs are outside the source domain.",
+        "correspondence": {
+          "conclusion": "The Randić index is on the left of a non-strict upper bound. On the right, the largest adjacency eigenvalue is raised to the natural-number exponent one plus the graph radius.",
+          "correspondence": "The finite labeling covers all admissible graph orders. The unordered edge sum and the first ordered adjacency eigenvalue implement the real invariants, and conversion of the finite graph radius supplies the natural exponent.",
+          "definitions": "Section One defines the Randić index as a sum of reciprocal square roots of degree products over edges, the largest ordinary adjacency eigenvalue as the first in decreasing algebraic order, and the radius as the minimum eccentricity.",
+          "hypotheses": "The domain consists of every finite simple undirected connected graph on at least two vertices. There is no additional restriction on its order, degree sequence, or graph class.",
+          "reviewer": "site-review-d0XwGFb5KOS8N97k2BdZGtiglDvS6oLnm77D1yeHghg",
+          "scope": "The target is the complete conjecture in row thirty-nine. Row thirty-eight is a separate conjecture for the Laplacian rank. The later TrureTuring theorem answers row thirty-nine by negating this universal statement.",
+          "source_statement": "Section Two, Table One, row thirty-nine of Cazenave’s second arXiv version lists the Randić upper bound among the conjectures that resisted the reported tests."
+        },
+        "dependencies": "The target imports Mathlib and uses its simple graphs, ordinary adjacency matrix and Hermitian spectrum, real square root, and graph radius. The target proposition does not assume the external theorem or its counterexample.",
+        "domains": "The natural parameter plus two enumerates all vertex counts from two upward. Finite labelings preserve degrees, edges, the ordered adjacency spectrum, and graph distances. The adjacency decision instance supplies finite computation and does not restrict the domain.",
+        "evidence": {
+          "audit_sha256": "a5e09671a14ba99979b0a22f55c1b36c7596717b790d8381e0620071f679cdfa",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fe6e07ce4773b619d16aeade8b90e1ee1b789516120ae799c23ff4a7e0ac9e43"
+        },
+        "nonvacuity": "The graph with two vertices and their single edge is a concrete instance of the size and connectedness hypotheses. A finite connected graph in the target domain has edges and finite vertex distances.",
+        "preparer": "site-publication-b7bbf82ad1807edcd398fb97ad6df9672d3ff36f",
+        "reviewer": "site-review-d0XwGFb5KOS8N97k2BdZGtiglDvS6oLnm77D1yeHghg",
+        "source_sha256": "84591f34851198e54e032a4fe9322621974c8616889d4c3c684b3014aa4f0e22",
+        "target_digest": "40350ea2dcae08fc7b12e897f83ba8cd0ad8061a103c84814d4a72da09bfb48c"
+      },
       "source": {
         "authors": [
           "Tristan Cazenave"
@@ -34,7 +58,7 @@
         "revision": "b7bbf82ad1807edcd398fb97ad6df9672d3ff36f",
         "sha256": "84591f34851198e54e032a4fe9322621974c8616889d4c3c684b3014aa4f0e22"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "40350ea2dcae08fc7b12e897f83ba8cd0ad8061a103c84814d4a72da09bfb48c"
     }
   }
