@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-152134-AEB7-CazenaveRandicRadiusBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $d_u$ be the degree of vertex $u$. Define the Randić index by $R=\\sum_{\\{u,v\\}\\in E(G)}(d_ud_v)^{-1/2}$, counting each unordered edge once. Let $\\lambda_1$ be the largest eigenvalue of the ordinary adjacency matrix of $G$, and let $\\operatorname{rad}(G)=\\min_{v\\in V(G)}\\max_{w\\in V(G)}\\operatorname{dist}_G(v,w)$ be its radius. Does every such graph satisfy\n\n$$\nR\\leq\\lambda_1^{\\,1+\\operatorname{rad}(G)}\n$$",
+          "title": "Cazenave’s Randić index bound in terms of adjacency spectral radius and graph radius",
+          "value": "The conjecture asks whether the adjacency spectral radius, raised to one plus the graph radius, bounds the sum of the degree weights of all edges."
+        },
+        "zh": {
+          "statement": "设 $d_u$ 是顶点 $u$ 的度数。Randić 指数定义为 $R=\\sum_{\\{u,v\\}\\in E(G)}(d_ud_v)^{-1/2}$，每条无序边恰计一次。设 $\\lambda_1$ 为 $G$ 的普通邻接矩阵的最大特征值，$\\operatorname{rad}(G)=\\min_{v\\in V(G)}\\max_{w\\in V(G)}\\operatorname{dist}_G(v,w)$ 为图的半径。每个这样的图是否都满足\n\n$$\nR\\leq\\lambda_1^{\\,1+\\operatorname{rad}(G)}\n$$",
+          "title": "Cazenave 关于邻接谱半径与图半径的 Randić 指数上界猜想",
+          "value": "该猜想问，将邻接谱半径提高到图半径加一的幂，能否控制全图边权之和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Tristan Cazenave"
+        ],
+        "locator": "Section Two, Table One, row thirty-nine. Section One, Setting and notation, gives the graph conventions and defines the invariants.",
+        "path": "README.md",
+        "prior_credit": "Tristan Cazenave lists this automatically generated conjecture from the corpus of Elie Duhamel and Tristan Cazenave. The TrureTuring preregistration identifies the companion entry as conjecture one million nine thousand nine hundred nine. The fixed TrureTuring refutation uses a rooted tree with twenty-seven children at each nonleaf vertex and radius four.",
+        "revision": "b7bbf82ad1807edcd398fb97ad6df9672d3ff36f",
+        "sha256": "84591f34851198e54e032a4fe9322621974c8616889d4c3c684b3014aa4f0e22"
+      },
+      "state": "preparing",
+      "target_digest": "40350ea2dcae08fc7b12e897f83ba8cd0ad8061a103c84814d4a72da09bfb48c"
+    }
+  }
 }
